@@ -17,8 +17,9 @@ const { project, featuredNotes = [] } = Astro.props;
     <p class="lede">{project.data.summary}</p>
 
     <p class="actions">
-      {project.data.repoUrl && <a class="button" href={project.data.repoUrl}>View repository</a>}
-      <a class="button secondary" href="/projects/">All projects</a>
+      {project.data.websiteUrl && <a class="button" href={project.data.websiteUrl}>Visit website</a>}
+      {project.data.repoUrl && <a class="button secondary" href={project.data.repoUrl}>View repository</a>}
+      <a class="button secondary" href="/projects/">Ventures and work</a>
     </p>
 
     {project.data.topics.length > 0 && (
@@ -76,6 +77,9 @@ const { project, featuredNotes = [] } = Astro.props;
 
   .actions {
     margin: 0 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .topics {

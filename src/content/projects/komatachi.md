@@ -1,23 +1,26 @@
 ---
-name: Komatachi K0
-order: 1
-summary: A two-arm robot for home chores, built in Europe. It drives around the house, reaches from the floor to the top shelf, and learns a chore when you show it once.
-status: Reservations open
+name: Komatachi
+kind: venture
+order: 4
+summary: Robotics supply, practical workshops and integration projects, with robot platforms under development.
+status: Founder
+websiteUrl: https://komatachi.com/
 image: /images/projects/komatachi.png
 topics:
   - robotics
-  - home robots
   - hardware
-  - Europe
+  - integration
+  - workshops
 featuredNotes:
   - komatachi-k0
 ---
 
-Komatachi K0 is a two-arm robot that does chores around the house. It drives itself between rooms, raises its arms from the floor to a high shelf, and grips with soft fingers that sense how hard they are holding. You teach it a chore by guiding its arms through the motions once, and it repeats them.
+I founded Komatachi to build and put robots to work. The current offering includes SO-101 kits and assembled arms, leader-follower teleoperation setups, practical workshops and scoped integration projects.
 
-The K0 is designed and assembled in Europe and runs on LeRobot, the open robotics stack, with a safety layer on top: it watches how hard each joint is working, and a hardware stop button cuts the motors if the computer freezes.
+I work on hardware selection, control architecture, assembly, customer requirements and delivery. The workshops give people hands-on experience with robot arms, teleoperation, sensors and simulation.
 
-It costs €1,899, with €199 reservations that you can cancel for a full refund at any time.
+The K0 mobile robot and other robot platforms remain development work. I use application projects to test which tasks are useful and what a machine needs to do them reliably.
 
-- [Website and reservations](https://komatachi.com)
-- [Komatachi K0 article](/notes/komatachi-k0/)
+- [Komatachi](https://komatachi.com/)
+- [Robot arms and kits](https://komatachi.com/shop)
+- [Workshops](https://komatachi.com/education)

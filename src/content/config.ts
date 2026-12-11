@@ -22,6 +22,8 @@ const projects = defineCollection({
     name: z.string(),
     summary: z.string(),
     status: z.string(),
+    kind: z.enum(['venture', 'project']).default('project'),
+    websiteUrl: z.string().url().optional(),
     repoUrl: z.string().url().optional(),
     image: z.string().optional(),
     order: z.number().optional(),

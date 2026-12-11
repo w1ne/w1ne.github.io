@@ -1,0 +1,159 @@
+{
+  "name": "Andrii Shylenko",
+  "headline": "Technical Venture Builder & Founder",
+  "location": "Budapest, Hungary",
+  "email": "andrii@shylenko.com",
+  "website": "https://shylenko.com/",
+  "linkedin": "https://www.linkedin.com/in/shylenko/",
+  "github": "https://github.com/w1ne",
+  "updated": "12 December 2026",
+  "summary": "Technical venture builder and founder working across energy, robotics and engineering software. Combines product direction, system architecture, engineering delivery and customer development, with a background in aerospace and industrial systems.",
+  "strengths": [
+    "Venture development and product direction",
+    "Technical architecture and validation",
+    "Customer discovery and pilot planning",
+    "Embedded systems and industrial communication",
+    "Robotics integration and hardware delivery",
+    "AI-assisted engineering tools"
+  ],
+  "ventures": [
+    {
+      "name": "GridPass",
+      "role": "Co-founder",
+      "period": "2026 - present",
+      "url": "https://gridpass.co/",
+      "summary": "Flexible grid connections for factories and data centres.",
+      "bullets": [
+        "Co-building with Simon Barczi through HERE GOES, with Creative Dock and Bosch Business Innovations.",
+        "Developing site assessments, flexible-load controls and operating evidence for agreed grid limits."
+      ]
+    },
+    {
+      "name": "LabWired",
+      "role": "Founder",
+      "period": "2026 - present",
+      "url": "https://labwired.com/",
+      "summary": "Hardware engineering platform for electronics, firmware, PCB and mechanical design.",
+      "bullets": [
+        "Built workflows that run actual MCU firmware against peripheral models, with browser simulation, automated verification and CI integration."
+      ]
+    },
+    {
+      "name": "KernelCAD",
+      "role": "Founder",
+      "period": "2026 - present",
+      "url": "https://kernelcad.com/",
+      "summary": "Parametric CAD for engineering agents and human review.",
+      "bullets": [
+        "Building browser and MCP workflows to create, revise, check and export models in STEP and STL, with manufacturing workflows."
+      ]
+    },
+    {
+      "name": "Komatachi",
+      "role": "Founder",
+      "period": "2026 - present",
+      "url": "https://komatachi.com/",
+      "summary": "Robotics supply, integration and practical training.",
+      "bullets": [
+        "Building SO-101 robot-arm supply, teleoperation workshops and application pilots, alongside development of the K0 platform."
+      ]
+    },
+    {
+      "name": "Dia Health One, Inc.",
+      "role": "Co-founder & CTO",
+      "period": "2026 - present",
+      "url": "https://shylenko.com/notes/dia-health-one/",
+      "summary": "Computational research for glucose-responsive insulin.",
+      "bullets": [
+        "Leads technical architecture and early research planning for non-clinical work, with co-founder Patrik Pallagi."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "name": "Pickflow",
+      "role": "Technical co-founder",
+      "period": "February - June 2026",
+      "url": "",
+      "summary": "Developed ESP32-S3 connected weighing hardware, signed OTA updates, Android/Rust edge tools and device-fleet infrastructure.",
+      "bullets": []
+    },
+    {
+      "name": "Proemion",
+      "role": "Firmware Architect (consulting)",
+      "period": "December 2022 - February 2026",
+      "url": "",
+      "summary": "Architected firmware for STM32H5/FreeRTOS CLM telematics systems.",
+      "bullets": [
+        "CANopen, cellular/BLE, secure OTA, UDS and automated Docker/Jenkins test workflows."
+      ]
+    },
+    {
+      "name": "Railnova",
+      "role": "Embedded IoT Engineer",
+      "period": "March 2022 - January 2023",
+      "url": "",
+      "summary": "Worked on Railster ARM/FPGA telematics, embedded Linux drivers, MVB capture and decoding, and MQTT telemetry.",
+      "bullets": []
+    },
+    {
+      "name": "Custom Chip Solutions",
+      "role": "Firmware Architect (contract)",
+      "period": "November 2021 - June 2022",
+      "url": "",
+      "summary": "Designed ARM Cortex-M/FPGA interfaces, SPI communication, peripheral/register access and FPGA configuration tools.",
+      "bullets": []
+    },
+    {
+      "name": "Itron Labs",
+      "role": "Firmware Engineer",
+      "period": "October 2019 - March 2021",
+      "url": "",
+      "summary": "Developed Intelis water-meter firmware: low-power SPI/DMA, AES-secured updates and field-failure analysis.",
+      "bullets": []
+    },
+    {
+      "name": "ifm ecolink",
+      "role": "Embedded Software Engineer",
+      "period": "2015 - 2019",
+      "url": "",
+      "summary": "Developed IO-Link digital I/O devices and a CAN-to-IO-Link gateway; worked on MISRA-C, EMC/conformance and PLC/HMI systems.",
+      "bullets": []
+    },
+    {
+      "name": "Antonov",
+      "role": "Structural Design Engineer",
+      "period": "2012 - 2014",
+      "url": "",
+      "summary": "Aircraft structural design and finite-element strength calculations.",
+      "bullets": []
+    }
+  ],
+  "education": [
+    {
+      "institution": "Opole University of Technology, Poland",
+      "qualification": "MSc, Control Systems in Automation and Robotics",
+      "period": "2014 - 2015"
+    },
+    {
+      "institution": "National Aerospace University KhAI, Ukraine",
+      "qualification": "Master's degree, Aircraft and Helicopter Structure and Design",
+      "period": "2007 - 2013"
+    }
+  ],
+  "community": [
+    {
+      "name": "Budapest Hardware Club",
+      "role": "Organizer",
+      "period": "2026 - present",
+      "url": "https://bhw.hu/",
+      "summary": "Organizes practical hardware and robotics meetups and workshops."
+    }
+  ],
+  "languages": [
+    "Ukrainian (native)",
+    "English (fluent)",
+    "Polish (fluent)",
+    "Hungarian (basic)"
+  ]
+}

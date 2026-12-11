@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../data/profile.json';
+---
+
+<BaseLayout title="CV - Technical Venture Builder" description={profile.summary}>
+  <article class="content cv-page">
+    <p class="eyebrow">Curriculum vitae</p>
+    <h1>{profile.name}</h1>
+    <p class="headline">{profile.headline}</p>
+    <p class="contact">{profile.location} · <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    <p class="contact"><a href={profile.linkedin}>LinkedIn</a> · <a href={profile.github}>GitHub</a></p>
+    <div class="download-row">
+      <a class="button" href="/files/Andrii_Shylenko_CV.pdf" download>Download CV (PDF)</a>
+      <span>Updated {profile.updated}</span>
+    </div>
+    <p class="summary">{profile.summary}</p>
+
+    <section aria-labelledby="venture-experience">
+      <h2 id="venture-experience">Venture building</h2>
+      {profile.ventures.map((role) => (
+        <section class="entry">
+          <div class="entry-heading"><h3><a href={role.url}>{role.name}</a></h3><span>{role.period}</span></div>
+          <p class="role">{role.role}</p>
+          <p>{role.summary}</p>
+          {role.bullets.length > 0 && <ul>{role.bullets.map((item) => <li>{item}</li>)}</ul>}
+        </section>
+      ))}
+    </section>
+
+    <section aria-labelledby="previous-experience">
+      <h2 id="previous-experience">Previous roles</h2>
+      {profile.experience.map((role) => (
+        <section class="entry">
+          <div class="entry-heading"><h3>{role.name}</h3><span>{role.period}</span></div>
+          <p class="role">{role.role}</p>
+          <p>{role.summary}</p>
+          {role.bullets.length > 0 && <ul>{role.bullets.map((item) => <li>{item}</li>)}</ul>}
+        </section>
+      ))}
+    </section>
+
+    <section aria-labelledby="capabilities">
+      <h2 id="capabilities">Core capabilities</h2>
+      <ul class="strengths">{profile.strengths.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      {profile.education.map((item) => (
+        <section class="entry"><div class="entry-heading"><h3>{item.institution}</h3><span>{item.period}</span></div><p>{item.qualification}</p></section>
+      ))}
+    </section>
+
+    <section aria-labelledby="community">
+      <h2 id="community">Community</h2>
+      {profile.community.map((item) => (
+        <section class="entry"><div class="entry-heading"><h3><a href={item.url}>{item.name}</a></h3><span>{item.period}</span></div><p class="role">{item.role}</p><p>{item.summary}</p></section>
+      ))}
+    </section>
+
+    <section aria-labelledby="languages"><h2 id="languages">Languages</h2><p>{profile.languages.join(' · ')}</p></section>
+  </article>
+</BaseLayout>
+
+<style>
+  .cv-page {padding-block:56px 24px}
+  h1 {margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05}
+  .headline {font-size:clamp(1.3rem,3vw,1.65rem);font-weight:700;margin:18px 0 14px}
+  .contact {margin:7px 0;color:var(--muted);overflow-wrap:anywhere}
+  .download-row {display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:26px 0}
+  .download-row span {font-size:0.9rem;color:var(--muted)}
+  .summary {font-size:1.15rem;line-height:1.65;margin:24px 0 36px}
+  h2 {font-size:1.65rem;line-height:1.2;margin:42px 0 8px}
+  h3 {font-size:1.15rem;margin:0;line-height:1.35}
+  h3 a {color:var(--text);text-decoration:none}
+  h3 a:hover {color:var(--accent)}
+  .entry {border-top:1px solid var(--border);padding-block:20px}
+  .entry-heading {display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .entry-heading span {font-size:0.9rem;color:var(--muted);flex-shrink:0}
+  .entry p {margin:9px 0 0}
+  .entry .role {color:var(--muted);font-weight:600;margin-top:5px}
+  .entry ul {margin:10px 0 0;padding-left:1.25em}
+  .entry li {margin-top:6px}
+  .strengths {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;padding-left:1.25em}
+  @media(max-width:560px){.entry-heading{flex-direction:column;gap:4px}.strengths{grid-template-columns:1fr}}
+  @media print{.download-row{display:none}.entry{break-inside:avoid}h2{break-after:avoid}}
+</style>

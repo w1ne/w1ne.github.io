@@ -1,19 +1,24 @@
 ---
-name: kernelCAD
+name: KernelCAD
+kind: venture
 order: 3
 image: /images/projects/kernelcad.png
-summary: Headless-first CAD platform for AI agents and human visual review.
-status: Open-source project
+summary: CAD for engineering agents, with editable parametric models, geometry checks and manufacturing exports.
+status: Founder
+websiteUrl: https://kernelcad.com/
 repoUrl: https://github.com/w1ne/kernelCAD-web
 topics:
   - CAD
   - AI agents
-  - TypeScript
+  - manufacturing
 featuredNotes: []
 ---
 
-kernelCAD is a CAD platform built for AI agents instead of mouse clicks. An agent uses a scriptable API to generate, analyze, and modify 3D geometry, and because the whole model is just code, the output is easy to inspect, test, export, and revise. There's a web viewer on top so a human can actually look at what the agent produced and catch whatever looks wrong.
+I created KernelCAD to make mechanical design usable by engineering agents as well as people. A design stays editable as a parametric model, with a browser viewer for inspection and review.
 
-Under the hood it's OpenCASCADE through Replicad, a TypeScript/Node API, web workers for the heavy geometry, and a React Three Fiber viewer. STEP and STL come straight out of the script.
+The work covers model generation, geometry checks, revisions and exports such as STEP, STL and drawings. It also connects mechanical design with electronics and manufacturing workflows.
 
-The code is public: [w1ne/kernelCAD-web](https://github.com/w1ne/kernelCAD-web).
+My role combines product direction, software architecture and implementation. The useful result is a model that can be inspected, revised and prepared for making.
+
+- [KernelCAD](https://kernelcad.com/)
+- [Repository](https://github.com/w1ne/kernelCAD-web)

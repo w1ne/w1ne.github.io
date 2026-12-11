@@ -9,19 +9,23 @@ const projects = (await getCollection('projects')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || a.data.name.localeCompare(b.data.name)
 );
 const recentNotes = sortNotes(publishedNotes(await getCollection('notes'))).slice(0, 6);
+const ventures = projects.filter((project) => project.data.kind === 'venture');
+const engineeringProjects = projects.filter((project) => project.data.kind === 'project');
 ---
 
 <BaseLayout>
   <section class="hero container">
     <div class="hero-copy">
-      <p class="eyebrow">Founder / embedded systems / applied AI</p>
+      <p class="eyebrow">Technical Venture Builder</p>
       <h1>Andrii Shylenko</h1>
       <p>
-        I build connected systems, AI tools, and hardware &mdash; from prototype to field.
+        I build businesses in energy, robotics and engineering software. I work on the technology,
+        the product and getting it into customers' hands.
       </p>
       <div class="actions">
-        <a class="button" href={`mailto:${site.email}`}>Discuss a project</a>
-        <a class="button secondary" href="/projects/">See projects</a>
+        <a class="button" href={`mailto:${site.email}`}>Build a venture</a>
+        <a class="button secondary" href="/projects/">See ventures</a>
+        <a class="cv-link" href="/cv/">View CV</a>
       </div>
     </div>
     <figure class="hero-photo">
@@ -35,14 +39,16 @@ const recentNotes = sortNotes(publishedNotes(await getCollection('notes'))).slic
     </figure>
   </section>
 
-  <section class="container section-block">
+  <section class="container section-block" aria-labelledby="ventures-heading">
+    <h2 class="section-heading" id="ventures-heading">Ventures</h2>
     <div class="grid two">
-      {projects.map((project) => <ProjectCard project={project} />)}
+      {ventures.map((project) => <ProjectCard project={project} />)}
     </div>
-    <p class="section-tail"><a href="/projects/">All projects &rarr;</a></p>
+    <p class="section-tail"><a href="/projects/">All ventures and engineering work</a></p>
   </section>
 
-  <section class="container section-block">
+  <section class="container section-block" aria-labelledby="notes-heading">
+    <h2 class="section-heading" id="notes-heading">Notes from the work</h2>
     <ul class="note-list">
       {recentNotes.map((note) => (
         <li>
@@ -51,13 +57,26 @@ const recentNotes = sortNotes(publishedNotes(await getCollection('notes'))).slic
         </li>
       ))}
     </ul>
-    <p class="section-tail"><a href="/notes/">All notes &rarr;</a></p>
+    <p class="section-tail"><a href="/notes/">All notes</a></p>
+  </section>
+
+  <section class="container section-block" aria-labelledby="engineering-heading">
+    <h2 class="section-heading" id="engineering-heading">Engineering and open source</h2>
+    <div class="engineering-list">
+      {engineeringProjects.map((project) => (
+        <a href={`/projects/${project.slug}/`}>
+          <strong>{project.data.name}</strong>
+          <span>{project.data.summary}</span>
+        </a>
+      ))}
+    </div>
   </section>
 
   <section class="container contact-band">
     <div>
       <p class="eyebrow">Contact</p>
-      <h2>Building a connected product, AI tool, or embedded platform?</h2>
+      <h2>Building a technical venture?</h2>
+      <p>Co-founding, technical leadership and getting a product into use.</p>
     </div>
     <a class="button" href={`mailto:${site.email}`}>Email Andrii</a>
   </section>
@@ -94,6 +113,12 @@ const recentNotes = sortNotes(publishedNotes(await getCollection('notes'))).slic
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 24px;
+    align-items: center;
+  }
+
+  .cv-link {
+    padding: 10px 0;
+    font-weight: 600;
   }
 
   .hero-photo {
@@ -117,6 +142,36 @@ const recentNotes = sortNotes(publishedNotes(await getCollection('notes'))).slic
 
   .section-block {
     padding-block: 36px;
+  }
+
+  .section-heading {
+    margin: 0 0 24px;
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .engineering-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 0 32px;
+  }
+
+  .engineering-list a {
+    display: grid;
+    gap: 5px;
+    padding-block: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .engineering-list span {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .engineering-list a:hover strong {
+    color: var(--accent);
   }
 
   .section-tail {
@@ -192,6 +247,11 @@ const recentNotes = sortNotes(publishedNotes(await getCollection('notes'))).slic
   .contact-band h2 {
     margin: 0;
     font-size: clamp(1.45rem, 4vw, 2.2rem);
+  }
+
+  .contact-band p:not(.eyebrow) {
+    margin: 10px 0 0;
+    color: var(--muted);
   }
 
   @media (max-width: 700px) {

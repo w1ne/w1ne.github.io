@@ -1,98 +1,77 @@
 ---
 import ProseLayout from '../layouts/ProseLayout.astro';
 import { site } from '../data/site';
+import profile from '../data/profile.json';
 ---
 
 <ProseLayout
-  title="About"
+  title="Technical Venture Builder"
   eyebrow="Andrii Shylenko"
-  description="Embedded software engineer and independent consultant focused on connected products, firmware architecture, validation, and practical product development."
+  description="I start ventures, work with customers and build the systems behind the product."
 >
-  <figure class="portrait">
-    <div class="frame">
-      <img
-        src="/images/andrii-portrait.jpg"
-        alt="Portrait of Andrii Shylenko"
-        width="608"
-        height="760"
-        loading="eager"
-      />
+  <div class="intro-grid">
+    <figure class="portrait">
+      <img src="/images/andrii-portrait.jpg" alt="Portrait of Andrii Shylenko" width="608" height="760" loading="eager" />
+    </figure>
+    <div>
+      <p>I'm a technical venture builder based in Budapest. My work spans energy, robotics and engineering software.</p>
+      <p>I work on the product and the business as well as the engineering: understanding the problem, deciding what to build, building it and getting it into use.</p>
+      <div class="actions">
+        <a class="button" href="/cv/">View CV</a>
+        <a class="button secondary" href="/files/Andrii_Shylenko_CV.pdf" download>Download PDF</a>
+      </div>
     </div>
-    <figcaption>ANDRII SHYLENKO</figcaption>
-  </figure>
+  </div>
 
-  <p>
-    I help teams design, build, and validate firmware for connected products. My work sits between embedded software,
-    industrial systems, architecture decisions, and the practical details that decide whether a product survives outside
-    the lab.
-  </p>
+  <h2>What I'm building</h2>
+  <div class="ventures">
+    {profile.ventures.map((venture) => (
+      <section class="venture">
+        <h3><a href={venture.url}>{venture.name}</a></h3>
+        <p class="role">{venture.role} · {venture.period}</p>
+        <p>{venture.summary}</p>
+      </section>
+    ))}
+  </div>
 
-  <p>
-    My background includes aircraft structural engineering, industrial automation, embedded software, IoT devices,
-    locomotive interfaces, ultrasonic water meters, and independent consulting for companies building digital devices.
-  </p>
-
-  <h2>Work I am useful for</h2>
+  <h2>How I work</h2>
   <ul>
-    <li>Firmware architecture for embedded and IoT products.</li>
-    <li>Validation strategy from prototype through manufacturing readiness.</li>
-    <li>Industrial communication, diagnostics, and connected-device behavior.</li>
-    <li>Productization work where engineering choices need to survive real deployment.</li>
+    <li>Find a customer problem with a clear business reason to solve it.</li>
+    <li>Define the product and system architecture, then build the first working version.</li>
+    <li>Work through software, electronics, controls and mechanical integration.</li>
+    <li>Develop pilots, supplier relationships and a route to delivery.</li>
   </ul>
+
+  <h2>Engineering background</h2>
+  <p>My background includes aircraft structures at Antonov, industrial devices at ifm, smart metering at Itron, MCU/FPGA systems at Custom Chip Solutions, railway telemetry at Railnova and telematics at Proemion.</p>
+  <p>That experience gives me a practical basis for technical decisions, from the first prototype through validation and deployment. The <a href="/cv/">full CV</a> includes the roles, dates and earlier venture work.</p>
+
+  <h2>Community</h2>
+  <p>I organize <a href="https://bhw.hu/">Budapest Hardware Club</a> meetups and practical hardware and robotics workshops. People should leave with something they can use or build on.</p>
 
   <h2>Education</h2>
   <ul>
-    <li>National Aerospace University KhAI, Master's degree in aircraft and helicopter structure and design.</li>
-    <li>Opole University of Technology, Master's degree in control systems in automatics and robotics.</li>
+    {profile.education.map((item) => <li><strong>{item.institution}</strong><br />{item.qualification} · {item.period}</li>)}
   </ul>
 
   <h2>Contact</h2>
-  <p>
-    The best way to reach me is by email:
-    <a href={`mailto:${site.email}`}>{site.email}</a>.
-  </p>
-  <p>
-    You can also find me on <a href="https://github.com/w1ne">GitHub</a> and
-    <a href="https://www.linkedin.com/in/shylenko/">LinkedIn</a>.
-  </p>
+  <p>For venture building, technical leadership or a project with a hard engineering problem: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <p><a href={profile.github}>GitHub</a> · <a href={profile.linkedin}>LinkedIn</a> · <a href="/cv/">CV</a></p>
 </ProseLayout>
 
 <style>
-  .portrait {
-    margin: 8px 0 40px;
-    max-width: 320px;
-  }
-
-  .frame {
-    position: relative;
-    padding: 0;
-  }
-
-  .frame::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--accent);
-    border-radius: 6px;
-    transform: translate(14px, 14px);
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
-  .frame img {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 6px;
-    display: block;
-  }
-
-  .portrait figcaption {
-    margin-top: 16px;
-    color: var(--muted);
-    font-size: 0.85rem;
-    letter-spacing: 0.04em;
-  }
+  .intro-grid {display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;margin-bottom:40px}
+  .portrait {margin:0}
+  .portrait img {display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+  .intro-grid p:first-child {margin-top:0}
+  .actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  h2 {margin-top:42px}
+  .ventures {display:grid;gap:0}
+  .venture {border-top:1px solid var(--border);padding-block:20px}
+  .venture h3 {margin:0;font-size:1.3rem}
+  .venture h3 a {color:var(--text);text-decoration:none}
+  .venture h3 a:hover {color:var(--accent)}
+  .venture p {margin:9px 0 0}
+  .role {font-size:0.95rem;color:var(--muted)}
+  @media(max-width:600px){.intro-grid{grid-template-columns:1fr;gap:24px}.portrait{max-width:220px}}
 </style>

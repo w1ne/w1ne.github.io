@@ -1,23 +1,26 @@
 ---
 name: LabWired
+kind: venture
 order: 2
 image: /images/projects/labwired.png
-summary: Deterministic firmware simulation for Cortex-M and RISC-V targets, built for CI, local debugging, and AI-assisted firmware work.
-status: Open-source project
+summary: A hardware engineering platform connecting electronics, real firmware simulation, PCB design and mechanical integration.
+status: Founder
+websiteUrl: https://labwired.com/
 repoUrl: https://github.com/w1ne/labwired-core
 topics:
+  - hardware engineering
   - firmware simulation
-  - Cortex-M
-  - RISC-V
-  - CI
+  - PCB design
   - AI agents
 featuredNotes:
   - labwired-core
 ---
 
-LabWired Core is a Rust engine that boots firmware on a virtual ARM Cortex-M or RISC-V target, with no board plugged in. You hand it an ELF and a bit of YAML describing the peripherals, and it runs the firmware deterministically — same input, same trace, every time.
+I founded LabWired to make hardware development easier to build, test and repeat. The platform connects electronics, actual MCU firmware, PCB workflows and mechanical design in one project.
 
-The reason it exists is that hardware-dependent firmware is painful to put in CI and painful for AI tools to look at. With a virtual target you get reproducible traces and reports, plus the usual GDB and Debug Adapter Protocol access when you want to step through something by hand.
+The work covers the simulation engine, browser workspace, tools for engineering agents and the path from a device concept to manufacturing files. LabWired Core runs firmware on virtual targets and produces repeatable traces for debugging and automated checks.
 
-- [Website and docs](https://labwired.com)
-- [Repository](https://github.com/w1ne/labwired-core)
+I work across the product, architecture and commercial development. The aim is to let people check more of a device before they commit time and money to physical iterations.
+
+- [LabWired](https://labwired.com/)
+- [Simulation engine](https://github.com/w1ne/labwired-core)

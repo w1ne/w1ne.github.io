@@ -6,16 +6,28 @@ import ProjectCard from '../../components/ProjectCard.astro';
 const projects = (await getCollection('projects')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99) || a.data.name.localeCompare(b.data.name)
 );
+const ventures = projects.filter((project) => project.data.kind === 'venture');
+const engineeringProjects = projects.filter((project) => project.data.kind === 'project');
 ---
 
-<BaseLayout title="Projects" description="Selected open-source and technical project pages.">
+<BaseLayout title="Ventures and engineering" description="Ventures founded and built by Andrii Shylenko, alongside the engineering tools and open-source work behind them.">
   <section class="content projects-head">
-    <p class="eyebrow">Projects</p>
-    <h1>Open-source and technical work.</h1>
-    <p>A few things I've built — mostly open source, mostly developer and embedded tooling.</p>
+    <p class="eyebrow">Technical Venture Builder</p>
+    <h1>Ventures and engineering.</h1>
+    <p>Businesses I'm building, and the engineering work behind them.</p>
+    <p><a href="/cv/">View my full founder and engineering experience</a></p>
   </section>
-  <section class="container grid two projects-list" aria-label="Projects">
-    {projects.map((project) => <ProjectCard project={project} />)}
+  <section class="container projects-list" aria-labelledby="ventures-heading">
+    <h2 id="ventures-heading">Ventures</h2>
+    <div class="grid two">
+      {ventures.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+  <section class="container projects-list" aria-labelledby="engineering-heading">
+    <h2 id="engineering-heading">Engineering and open source</h2>
+    <div class="grid two">
+      {engineeringProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
   </section>
 </BaseLayout>
 
@@ -37,5 +49,10 @@ const projects = (await getCollection('projects')).sort(
 
   .projects-list {
     padding-block: 12px 32px;
+  }
+
+  .projects-list > h2 {
+    margin: 0 0 24px;
+    font-size: 1.7rem;
   }
 </style>

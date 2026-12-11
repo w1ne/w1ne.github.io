@@ -20,7 +20,8 @@ export async function GET() {
     ...notes.map((note) => `/notes/${note.slug}/`),
     '/projects/',
     ...projects.map((project) => `/projects/${project.slug}/`),
-    '/about/'
+    '/about/',
+    '/cv/'
   ];
 
   return new Response(
