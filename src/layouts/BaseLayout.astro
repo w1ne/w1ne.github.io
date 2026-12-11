@@ -7,12 +7,14 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  socialImage?: string;
 }
 
 const title = Astro.props.title ? `${Astro.props.title} - ${site.name}` : site.title;
 const description = Astro.props.description ?? site.description;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const image = new URL(site.avatar, site.url).href;
+const image = new URL(Astro.props.socialImage ?? site.avatar, site.url).href;
+const socialCard = Astro.props.socialImage ? 'summary_large_image' : 'summary';
 ---
 
 <!doctype html>
@@ -26,7 +28,7 @@ const image = new URL(site.avatar, site.url).href;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={socialCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />

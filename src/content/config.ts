@@ -10,7 +10,9 @@ const notes = defineCollection({
     legacyUrl: z.string().optional(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
-    heroImage: z.string().optional()
+    heroImage: z.string().optional(),
+    heroImageAlt: z.string().optional(),
+    socialImage: z.string().optional()
   })
 });
 
