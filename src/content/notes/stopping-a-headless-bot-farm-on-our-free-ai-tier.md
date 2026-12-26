@@ -9,7 +9,7 @@ tags:
   - ai
   - LabWired
 featured: false
-draft: true
+draft: false
 heroImage: /images/notes/stopping-a-headless-bot-farm-on-our-free-ai-tier/hero.png
 ---
 
