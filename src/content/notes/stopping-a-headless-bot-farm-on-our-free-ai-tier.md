@@ -15,7 +15,7 @@ heroImage: /images/notes/stopping-a-headless-bot-farm-on-our-free-ai-tier/hero.p
 
 On December 25 around 20:45 UTC, a headless browser farm found the signed-out demo on [app.labwired.com](https://app.labwired.com). By the time I saw the numbers the next morning, it had opened thousands of fresh browser sessions and burned 2,253 Flash turns overnight. Around 1.05 billion tokens in nine hours.
 
-In a strange way, getting automated abuse means people and scrapers noticed what you built. Still, if you ship a free AI product and leave the door open, a single script will drain your budget before breakfast. Here is what the traffic actually looked like, why our original limits did nothing, and the $0 stack we put in front of it.
+In a strange way, getting automated abuse means people and scrapers noticed what you built. Still, if you ship a free AI product and leave the door open, a single script will drain your budget before breakfast. Here is what the traffic looked like, why our original limits did nothing, and the $0 stack we put in front of it.
 
 # What the attack looked like in telemetry
 
@@ -33,7 +33,7 @@ Before this morning, we had both a per-browser dollar cap and a per-IP dollar ca
 
 Spawning a new incognito context wipes browser storage and cookies on every request, so the per-browser limit resets to zero. Rotating through proxy IPs resets the per-IP limit just as fast. Our daily spend alert ran once every 24 hours and sent an email, which only tells you after the money is already gone.
 
-If your free tier runs multi-step AI turns, the only limit that actually caps your downside is a hard global daily dollar ceiling across all anonymous traffic combined, paired with a human check before the first model call.
+If your free tier runs multi-step AI turns, the only limit that caps your downside is a hard global daily dollar ceiling across all anonymous traffic combined, paired with a human check before the first model call.
 
 # The MCP gotcha on Cloudflare
 
